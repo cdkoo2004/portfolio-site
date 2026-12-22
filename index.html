@@ -158,6 +158,8 @@ footer a:hover{color:var(--ink)}
 .tile .box.c2{background:var(--ph3)}
 .tile:hover .box{transform:scale(.985)}
 .tile .cap{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+.tile .box{overflow:hidden}
+.tile .box img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:720px){.sec{grid-template-columns:1fr}}
 .next{display:block;padding:36px clamp(20px,3vw,32px);margin-bottom:72px}
@@ -236,7 +238,7 @@ html.intro,html.intro body{overflow:hidden}
     <section class="view" data-view="playground" aria-label="Playground">
       <div class="pg-head">
         <h1>Playground</h1>
-        <p>Experiments, explorations, and things I made for fun in my free time :D.</p>
+        <p>Experiments, explorations, and things I made for fun in my free time.</p>
       </div>
       <div id="pg" class="pg"></div>
     </section>
@@ -268,7 +270,10 @@ const projects = [
     {h:"Building an AI agent", media:figs(1, ["AI agent", "AI Agent.png"]), body:"<p>I built and trained an AI agent utilizing Microsoft Copilot Studio and ChatGPT and integrated it into the redesigned SalesWeb platform. This involved defining the agent’s tone and response formats, providing key information and contextual knowledge, and developing example user queries to help the agent better understand and respond to common user needs.</p>"},
     {h:"Dashboard", media:figs(1,["Dashboard", "Main Dashboard.png"]), body:"<p>The main dashboard was designed to provide users with quick access to the most frequently visited folders, based on insights from user research. Each folder card includes a clear title, brief description, and navigation button, allowing users to quickly identify and access the information they need.</p>"},
     {h:"Feedback & outcome", media:figs(1, ["Feedback", "User feedback.jpg"]), body:"<p>Once the site was launched and deployed, I received positive feedback from employees across the organization. Seeing the tangible impact of my work and knowing that the solutions I created were improving employees’ day-to-day workflows was incredibly rewarding. This experience taught me how thoughtful, user-centered design can improve efficiency and productivity, especially at a fast-paced and large organization like SC Johnson.</p>"}
-   ]},
+
+  
+  
+  ]},
  
    {id:"Neta-AI", title: "SKU Compliance Dashboard", desc:"Track flagged SKUs and regulatory jurisdictions at a glance", year:"2026", role:"Product designer", team:"3 designers, 2 startup founders", time:"4 months", platform:"iOS, Web",
    lede:"An AI-powered packaging intelligence platform",
@@ -295,14 +300,18 @@ const projects = [
       {h:"Summer 2025 internship memories 🏙️", media:figs(3,["Internship photo 1","Internship 1.jpg"],["Internship photo 2","Internship 2.jpg"],["Internship photo 3","Internship 3.jpg"]), body:""}
     ]},
    
-    {id:"Worksip", title:"Worksip", desc:"Go-to workspace finder for students☕", year:"2026", role:"Product designer", team:"1 designer", time:"4 months", platform:"iOS",
+   {id:"Worksip", title:"Worksip", desc:"Go-to workspace finder for students☕", year:"2026", role:"Product Designer, UX/UI Designer, UX Researcher", team:"1 designer", time:"January – May 2026", platform:"iOS",
    lede:"A social app that allows college students to find workable cafés and spaces.",
    hero:"Worksip Splash.png",
    cover:"Worksip Splash.mp4",
-   problem:"Front desk staff spent most of the morning re-entering handwritten forms.",
-   approach:"We tested paper prototypes in waiting rooms, then built a flow with one question per screen, large touch targets, and four languages.",
-   outcome:"Check-in time fell from 11 minutes to 4, and staff reported spending the saved time with patients."},
-
+   sections:[
+    {h:"Context", body:"<p>Worksip helps students in NYC who want to find a productive environment to work or study remotely by eliminating the uncertainty and guesswork of café-hopping. It enables them to arrive somewhere that’s actually ready for them, with open seats, working WiFi, and available outlets, matched to their personal preferences the first time, every time.</p>"},
+    {h:"Tools", body:'<ul class="tags"><li>Figma</li><li>Adobe Illustrator</li><li>Adobe Photoshop</li></ul>'},
+    {h:"Design challenge", body:"<p>How might we help students in NYC quickly and confidently identify cafés that match their workability needs in real-time, so they can spend less time searching and more time being productive?</p>"},
+    {h:"User interviews", media:figs(3,["User persona 1","User Personas.jpg"], ["User persona 2","User Personas.jpg"],["User persona 3","User Personas.jpg"]), body:""},
+    {h:"Wireframes", media:figs(1,["Wireframes","Wireframes.png"]), body:"<p>I started by creating low-fidelity wireframes to explore how I wanted each user journey to look and flow. I established the basic structure, layout, and information hierarchy, which later guided the development of the final interface and helped ensure that each journey was intuitive and easy to navigate.</p>"},
+    {h:"Visual identity", media:figs(1,["Visual identity","color palette.png"]), body:""}
+   ]},
 
   {id:"NEXUS-AI", title:"Nexus", desc:"Maps that work without signal", year:"2021", role:"Product designer", team:"2 designers, 4 engineers", time:"6 months", platform:"iOS, Android",
    lede:"An offline-first trail map for hikers who lose signal exactly when they need directions.",
@@ -327,8 +336,20 @@ $("#work").innerHTML = projects.map((p, n) =>
 ).join("");
 
 /* playground tiles */
-$("#pg").innerHTML = ["Motion study","Type specimen","Icon set","Color system","Micro-interaction","Poster series","Layout grid","Prototype","Sketchbook"].map((t, n) =>
-  `<figure class="tile" style="margin:0"><div class="box c${(n + Math.floor(n/3)) % 3}" aria-hidden="true">Image</div><span class="cap">${t}</span></figure>`
+/* playground tiles: [caption, "image file"] (leave the file out for a grey placeholder) */
+const playground = [
+  ["If now now, when?", "playground1.jpg"],
+  ["", "playground2.gif"],
+  ["Kaytranda Merch Website", "playground3.png"],
+  ["Water On Mars WikiBook", "playground4.gif"],
+  ["CONNECTION Mantra Poster","playground5.jpg"],
+  ["Oculus Story", "playground6.jpg"],
+  ["ARE YOU HUMAN?", "playground7.gif"],
+  ["Veggie Stack", "playground8.mp4"],
+
+];
+$("#pg").innerHTML = playground.map(([t, src], n) =>
+  `<figure class="tile" style="margin:0"><div class="box c${(n + Math.floor(n/3)) % 3}"${src ? "" : ' aria-hidden="true"'}>${src ? `<img src="${src}" alt="${t}">` : "Image"}</div><span class="cap">${t}</span></figure>`
 ).join("");
 
 /* project page shown as a pop-up on the home page */
