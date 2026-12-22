@@ -219,6 +219,7 @@ html.intro,html.intro body{overflow:hidden}
               <figure class="about-photo"><img src="Portrait.jpg" alt="Portrait of Christina Koo"></figure></div>
         <div>
           <p>I’m an aspiring product designer with experience in building enterprise, AI, and marketing experiences. I work best in teams where design, research, and engineering sit close together.</p>
+          <p>I care about clear, intuitive systems, and shipping the simple version first.</p>
           <ul>
             <li><b>SC Johnson Lifestyle Brands</b><span>UX/UI Design Intern, <i>May 2026 – Aug 2026</i></span></li>
             <li><b>Neta AI</b><span>Product Designer, <i>Feb 2026 – May 2026</i></span></li>
@@ -334,8 +335,7 @@ $("#pg").innerHTML = ["Motion study","Type specimen","Icon set","Color system","
 const dlg = $("#preview");
 function openPreview(i){
   const n = (i + projects.length) % projects.length;
-  dlg.innerHTML = `<button type="button" class="pv-close" data-act="close" aria-label="Close project">&times;</button><div class="pv"><div class="case">${caseHTML(projects[n], n, true)}</div></div>`;
-  dlg.dataset.i = n;
+  dlg.innerHTML = `<div class="pv"><div class="case">${caseHTML(projects[n], n, true)}</div></div>`;  dlg.dataset.i = n;
   if(!dlg.open){ dlg.showModal(); document.documentElement.classList.add("lock"); }
   const sc = dlg.querySelector(".pv"), shots = [...sc.querySelectorAll(".shot")];
   const fx = () => {
