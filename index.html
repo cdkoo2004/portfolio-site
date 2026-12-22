@@ -41,6 +41,13 @@ header nav a.act{color:var(--ink);background:rgba(0,0,0,.06)}
 .hero h1{font-size:clamp(28px,4.8vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:500;margin:0;max-width:16ch}
 .hero h1 span{color:var(--muted)}
 .hero p{margin:32px 0 0;color:var(--muted);max-width:46ch}
+.nowrap{white-space:nowrap}
+.hero h1{text-wrap:balance}
+.hero p{text-wrap:pretty}
+
+
+
+
 
 /* project index */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:56px 32px}
@@ -198,8 +205,8 @@ html.intro,html.intro body{overflow:hidden}
     <!-- HOME -->
     <section class="view" data-view="home" aria-label="Home">
       <div class="hero">
-        <h1>I design products at the intersection of technology, creativity, and human behavior.</h1>
-        <p>Product designer based in San Francisco & New York. Currently at Parsons School of Design, pursuing a bachelors in Communication Design.</p>
+     <h1>I design products at the intersection of technology, creativity, and <span class="nowrap">human behavior.</span></h1>
+    <p>Product designer based in San Francisco &amp; New York. Currently at Parsons School of Design, pursuing a bachelors in <span class="nowrap">Communication Design.</span></p>
       </div>
       <div id="work" class="grid" role="group" aria-label="Selected work"></div>
     </section>
