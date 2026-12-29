@@ -115,7 +115,8 @@ footer a:hover{color:var(--ink)}
 .back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);padding:8px 0}
 .back svg{width:16px;height:16px;flex:none;transition:transform .25s ease}
 .back:hover svg{transform:translateX(-3px)}
-.back:hover{color:var(--ink)}
+.back:hover,.back:focus-visible{color:var(--ink)}
+.back:focus-visible{outline:none}
 .case h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.035em;line-height:1.06;font-weight:500;margin:48px 0 24px;max-width:18ch}
 .case .lede{font-size:clamp(19px,2.2vw,23px);color:var(--muted);max-width:52ch;margin:0}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:56px 0;padding:28px clamp(20px,3vw,32px)}
@@ -232,7 +233,7 @@ html.dark #preview::backdrop{background:rgba(0,0,0,.65)}
     <!-- HOME -->
     <section class="view" data-view="home" aria-label="Home">
       <div class="hero">
-     <h1>I design products at the intersection of technology, creativity, and <span class="nowrap">human behavior.</span></h1>
+     <h1>I design products at the intersection of technology, creativity, and <span class="nowrap">human behavior. ⟡</span></h1>
     <p>Product designer based in San Francisco &amp; New York. Currently at Parsons School of Design, pursuing a bachelors in <span class="nowrap">Communication Design.</span></p>
       </div>
       <div id="work" class="grid" role="group" aria-label="Selected work"></div>
@@ -293,8 +294,9 @@ const projects = [
     {h:"User findings", media:figs(3,["","image1.jpg"],["","image2.jpg"],["","image3.jpg"],["","image4.jpg"],["","image5.jpg"],["","image6.jpg"], ["","image7.jpg"]), body:""},   
     {h:"Design solution: Filters", media:figs("2 tall",["Figma mockup","Figma mockup.png"],["Sharepoint Filters", "Filters.png"]), body:"<p>Filters were introduced to SalesWeb to better structure and organize hundreds of thousands of files in a more systematic and consistent way. By allowing users to immediately refine search results, the filters streamlined navigation and enabled faster, more efficient information retrieval. Since the content was primarily differentiated by brand, category, and fiscal year, I designed the filtering system around these key attributes to help users quickly narrow down and access the information most relevant to them.</p>"},
     {h:"Building an AI agent", media:figs(1, ["AI agent", "AI Agent.png"]), body:"<p>I built and trained an AI agent utilizing Microsoft Copilot Studio and ChatGPT and integrated it into the redesigned SalesWeb platform. This involved defining the agent’s tone and response formats, providing key information and contextual knowledge, and developing example user queries to help the agent better understand and respond to common user needs.</p>"},
-    {h:"Dashboard", media:figs(1,["Dashboard", "Main Dashboard.png"]), body:"<p>The main dashboard was designed to provide users with quick access to the most frequently visited folders, based on insights from user research. Each folder card includes a clear title, brief description, and navigation button, allowing users to quickly identify and access the information they need.</p>"},
-    {h:"Feedback & outcome", media:figs(1, ["Feedback", "User feedback.jpg"]), body:"<p>Once the site was launched and deployed, I received positive feedback from employees across the organization. Seeing the tangible impact of my work and knowing that the solutions I created were improving employees’ day-to-day workflows was incredibly rewarding. This experience taught me how thoughtful, user-centered design can improve efficiency and productivity, especially at a fast-paced and large organization like SC Johnson.</p>"}
+    {h:"Dashboard", media:figs(1,["Dashboard", "Main Dashboard.png"], ["", "foldercard.jpg"]), body:"<p>The main dashboard was designed to provide users with quick access to the most frequently visited folders, based on insights from user research. Each folder card includes a clear title, brief description, and navigation button, allowing users to quickly identify and access the information they need.</p>"},
+    {h:"Feedback & outcome", media:figs(1, ["Feedback", "User feedback.jpg"]), body:"<p>Once the site was launched and deployed, I received positive feedback from employees across the organization. Seeing the tangible impact of my work and knowing that the solutions I created were improving employees’ day-to-day workflows was incredibly rewarding. This experience taught me how thoughtful, user-centered design can improve efficiency and productivity, especially at a fast-paced and large organization like SC Johnson.</p>"},
+    {h:"Summer 2026 internship mems 𓂃 ོ⋆☀︎𓂃⛱", media:figs(2,["","scjmem1.jpg"],["","scjmem2.jpg"],["","scjmem3.jpg"], ["", "scjmem4.jpg"]), body:""}
 
   
   
@@ -309,7 +311,7 @@ const projects = [
    outcome:"“Where is my order” contacts dropped 42%. Page load time improved by a second on mid-range phones."},
  
    {id:"Sales Enablement & Marketing Hub-Redesign", title:"Sales Enablement & Marketing Hub Redesign", desc:"Central resource hub for Marketers", year:"2025", role:"Design systems lead", team:"Matina Korologos (manager)", time:"3 months", platform:"Web",
-   lede:"An enterprise paltform that  interfaces without waiting on design.",
+   lede:"A central hub that provides essential resources, information, and assets.",
     hero:"sales.jpg",
     cover:"Sales Enablement & Marketing Hub.mp4",
     sections: [
@@ -357,9 +359,11 @@ const projects = [
     {h:"Tools", body:'<ul class="tags"><li>Figma</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Canva</li><li>Mailchimp</li></ul>'},
     {h:"Design challenge", body:"<p>How might we create a seamless digital shopping experience that enables customers to easily view product imagery, understand product details, and confidently make purchasing decisions?</p>"},
     {h:"Wireframing", media:figs(1,["Mapping the user journey","wireframe1.jpg"]), body:""},
-    {h:"Marketing design", media:figs("2 tall",["","joomi1.jpg"],["","joomi2.gif"],["","joomi lim3.jpg"],["","joomi4.jpg"]), body:"<p>During the internship, I was responsible for creating marketing design assets for campaigns, product launches, and weekly newsletters distributed to subscribed customers via Mailchimp. I collaborated closely with the design coordinator to iterate on concepts efficiently and ensure visual consistency across brand touchpoints, including web and mobile platforms.</p>"}
+    {h:"Marketing design", media:figs("2 tall",["","joomi1.jpg"],["","joomi2.gif"],["","joomi lim3.jpg"],["","joomi4.jpg"]), body:"<p>During the internship, I was responsible for creating marketing design assets for campaigns, product launches, and weekly newsletters distributed to subscribed customers via Mailchimp. I collaborated closely with the design coordinator to iterate on concepts efficiently and ensure visual consistency across brand touchpoints, including web and mobile platforms.sx</p>"},
+    {h:"", media:figs(1,["","joomiapp.jpg"]), body:""}
    ]}
 ];
+  
 
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
